@@ -118,4 +118,5 @@ scripts/validate.py
 .markdownlint-cli2.jsonc
 ```
 
-The preferred stack is credited to Jean from BedrockNexus on November 29, 2026.
+The preferred stack is credited to [Jean](https://github.com/jeantkg) from
+[BedrockNexus](https://bedrocknexus.com/) on November 29, 2026.
