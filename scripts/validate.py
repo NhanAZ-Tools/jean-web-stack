@@ -32,7 +32,47 @@ SCENARIOS = (
     "Maintain an existing app",
     "Work across several technologies",
     "An official skill is missing",
+    "Create a static landing page",
+    "Create a portfolio website",
+    "Create a documentation website with build-time content generation",
+    "Create a static Next.js website with client-side interactivity",
+    "Deploy a static website through Cloudflare",
+    "Add a dynamic feature to an otherwise static website",
+    "Maintain an existing static website",
 )
+STATIC_SCENARIO_EXPECTATIONS = {
+    "Create a static landing page": (
+        "static output",
+        "no runtime backend or backend-specific skill",
+    ),
+    "Create a portfolio website": (
+        "build time",
+        "no database",
+        "backend skill without a requirement",
+    ),
+    "Create a documentation website with build-time content generation": (
+        "build time",
+        "Do not add a server or backend skill.",
+    ),
+    "Create a static Next.js website with client-side interactivity": (
+        "client-side interactivity",
+        "no API, database, or runtime backend",
+    ),
+    "Deploy a static website through Cloudflare": (
+        "Cloudflare Pages",
+        "Workers Static Assets",
+        "no Worker runtime unless required",
+    ),
+    "Add a dynamic feature to an otherwise static website": (
+        "hybrid architecture",
+        "only the runtime capability",
+        "official skill needed",
+    ),
+    "Maintain an existing static website": (
+        "Preserve its existing",
+        "no backend or runtime infrastructure",
+    ),
+}
 
 
 def fail(message: str) -> None:
@@ -264,6 +304,26 @@ def check_scenarios() -> None:
     for scenario in SCENARIOS:
         if scenario not in text:
             fail(f"The routing reference is missing the scenario: {scenario}.")
+
+    rows: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 2:
+            rows[cells[0]] = cells[1]
+
+    for scenario, expected_phrases in STATIC_SCENARIO_EXPECTATIONS.items():
+        route = rows.get(scenario)
+        if route is None:
+            fail(f"The static routing table is missing its scenario row: {scenario}.")
+            continue
+        for phrase in expected_phrases:
+            if phrase.casefold() not in route.casefold():
+                fail(
+                    f"The route for {scenario} must include the static-first rule: "
+                    f"{phrase}."
+                )
 
 
 def main() -> int:

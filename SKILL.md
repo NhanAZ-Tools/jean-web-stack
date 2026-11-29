@@ -1,62 +1,70 @@
 ---
 name: jean-web-stack
-description: "Choose and maintain Jean's preferred web stack, apply project conventions, and route web development tasks to relevant official technology skills. Use when starting a web app, selecting or changing its framework, backend, authentication, UI, email, or Cloudflare services, or maintaining an existing web project."
+description: "Choose Jean's static-first web stack, add runtime services only when functionality requires them, and route web tasks to relevant official skills. Use when creating, deploying, or maintaining a web project or choosing its frontend, hosting, or backend architecture."
 ---
 
 # Jean's Web Development Stack
 
-Use this skill as a stack policy and router. Keep project-specific implementation
-guidance in the project's existing conventions and the relevant official technology
-documentation.
+Use this skill as a concise technology policy and router. Keep implementation details
+in project conventions and current official documentation.
 
-## Preferred stack
+## Preferred choices
 
-- Use Next.js for the web framework, shadcn/ui for UI components, and Tailwind CSS for styling.
-- Prefer Convex for the backend and database in a suitable new application.
-- Choose Next.js with PostgreSQL when relational data, SQL queries, or PostgreSQL
-  interoperability make that architecture a better fit. Prefer Neon for serverless
-  PostgreSQL.
-- Use Better Auth for authentication. Use Better Auth UI components from its shadcn
-  registry when they fit the project.
-- Use Resend for transactional email, including account verification and password reset
-  messages.
-- Use Cloudflare for domain management and DNS. Use Cloudflare Turnstile for CAPTCHA
-  and bot protection.
+- Use Next.js for the framework, shadcn/ui for components, and Tailwind CSS for styling.
+- Prefer static generation and static export when the requirements and deployment
+  target support them. Build content and fetch data at build time when appropriate.
+- Use Convex when required dynamic functionality needs a backend and Convex fits.
+- Choose Next.js with PostgreSQL when relational requirements justify it. Prefer Neon
+  for serverless PostgreSQL.
+- Use Better Auth, its shadcn registry, Resend, and Cloudflare Turnstile only when the
+  project requires authentication, auth UI, transactional email, or bot protection.
+- Use Cloudflare for domain management and DNS. Consider its static hosting when it
+  fits the deployment requirements.
 
-## Choose and preserve the architecture
+## Select and preserve the architecture
 
-1. Inspect project manifests, lockfiles, framework, database, authentication, and
-   deployment setup before choosing or adding technology.
-2. Preserve an existing architecture during maintenance. Make migrations only when the
-   user requests them. Add alternatives, dependencies, or abstractions only for a
-   concrete need.
-3. For a new application, start from the preferred stack above. Choose PostgreSQL and
-   Neon when relational constraints, SQL workflows, or compatibility needs justify
-   them. Otherwise, prefer Convex.
-4. Check current official documentation for compatibility with the project's installed
-   versions and runtime. Do not hardcode dependency versions into this skill.
+1. Inspect project manifests, lockfiles, framework, rendering mode, data needs, and
+   deployment constraints before choosing or adding technology.
+2. For a new site, first decide whether its requirements need a runtime backend. If
+   they do not, prefer static generation or export. Client-side interactivity and
+   build-time content do not by themselves require a backend.
+3. Do not add server-side rendering, API routes, server actions, databases,
+   authentication, backend services, or runtime infrastructure without a feature that
+   requires them. When only one feature needs a runtime, keep the rest static and use a
+   hybrid architecture.
+4. Preserve an established project's architecture. Migrate only when requested.
+5. When a runtime backend is required, prefer Convex when it fits. Use Next.js with
+   PostgreSQL and Neon when relational needs justify that architecture. Add auth,
+   email, and bot protection only for corresponding product requirements.
+6. Check current official documentation for static export support, platform
+   compatibility, and deployment limits. Do not hardcode dependency versions here.
 
-Convex recommends Convex Auth for new Convex apps and notes fit gaps with Better Auth.
-Better Auth also documents a Convex integration. Keep Better Auth as Jean's preference.
-Explain the tradeoff and verify feature requirements before wiring auth. Do not
-silently substitute an auth framework.
+For Next.js on Cloudflare, use Pages for static exports when its deployment model fits.
+Use Workers Static Assets or a Workers Next.js adapter only when the deployment needs
+them. Check the current official guide and adapter compatibility before selecting a
+runtime.
 
-## Route to official guidance
+When authentication is required with Convex, Convex recommends Convex Auth for new
+projects and notes integration gaps with Better Auth. Keep Better Auth as Jean's
+preference, explain the tradeoff, and verify feature needs before implementation.
 
-Read [the official skill and documentation map](references/official-integrations.md)
-only for technologies involved in the current task. First check which skills are
-already installed in the active agent. Load only the relevant official skill or
-specialized capability. If it is unavailable, or the runtime cannot install or
-invoke skills, use the linked official documentation. Do not guess skill names or
-install skills unless the user has authorized installation.
+## Route to relevant official guidance
 
-## UI and implementation conventions
+Read [the official skills and documentation map](references/official-integrations.md)
+only for technologies involved in the task. For a purely static site, do not load
+backend, database, authentication, email, or Turnstile skills. Load shadcn/ui guidance
+when changing components and Cloudflare guidance when configuring its hosting, DNS, or
+protection. Load backend-specific skills only when the requested feature needs that
+technology. Check installed skills first, use linked official docs when a skill or
+runtime capability is unavailable, and do not install skills without authorization.
 
-- Reuse project components, design tokens, and shadcn/ui patterns. Prefer the official
-  shadcn registry or Better Auth UI registry to duplicating available components.
+## UI conventions
+
+- Reuse project components, design tokens, and shadcn/ui patterns. Prefer official
+  registries to duplicating available components.
 - Keep layouts responsive and accessible. Match the project's visual language instead
-  of introducing a new component library.
+  of introducing another component library.
 - Avoid dedicated UI/UX and frontend design skills by default. Load accessibility
   guidance when requested or when the task requires an audit.
-- Keep implementation focused. Verify the changed boundary and report the architecture
-  choice and any relevant compatibility limits.
+- Keep implementation focused. Verify the changed boundary and report architecture
+  choices and relevant compatibility limits.
