@@ -12,6 +12,7 @@ instead of copying technology tutorials into the skill.
 - Use build-time content and client-side interactivity without adding a runtime backend.
 - Add runtime services only for features that require them. Keep hybrid runtimes focused.
 - Preserve existing architecture during maintenance. Migrate only when requested.
+- Support requested migrations with staged changes and checks for behavior and data.
 - Load only official skills and documentation relevant to the task.
 - Reuse existing components and design tokens. Keep the UI responsive and accessible.
 
@@ -44,6 +45,11 @@ If one feature needs server-side behavior, keep static routes static and add onl
 runtime capability that feature needs. Choose Convex for a suitable dynamic backend.
 Choose PostgreSQL with Neon when relational requirements justify it. Add authentication,
 transactional email, or bot protection only when the product needs those features.
+
+The skill also supports requested migrations between rendering modes, frameworks,
+backends, authentication providers, and hosting platforms. It uses official guidance
+for the source and target, then applies and verifies changes in stages while preserving
+required behavior, data, URLs, and unrelated architecture.
 
 Convex recommends Convex Auth for new Convex applications and notes fit gaps with
 Better Auth. Better Auth also documents an integration with Convex. The skill keeps
@@ -80,6 +86,8 @@ $jean-web-stack Create a static landing page with a client-side theme toggle. Av
 runtime backend unless a requirement needs one.
 $jean-web-stack Add a private dashboard to this static site. Keep public routes static
 and choose only the runtime services the feature requires.
+$jean-web-stack Migrate this app to static export. Check runtime blockers, preserve URLs,
+and implement the migration in verifiable stages.
 $jean-web-stack Review this app's stack and recommend any changes without migrating
 its existing architecture.
 ```
@@ -95,9 +103,10 @@ The skill prioritizes guidance maintained by shadcn/ui, Convex, Neon, Better Aut
 Resend, Cloudflare, and the Better Auth UI project. A static site does not load
 backend-specific skills. Use shadcn/ui guidance for component work and Cloudflare
 guidance for Cloudflare deployment or DNS. Load backend-specific skills only when
-requested functionality needs that technology. Check which official skills are already
-installed. Install a task-relevant skill only when authorized. If a skill is missing or
-the runtime cannot invoke it, use the linked official documentation.
+requested functionality needs that technology. For migrations, load only official
+guidance relevant to the source, target, and requested changes. Check which official
+skills are already installed. Install a task-relevant skill only when authorized. If a
+skill is missing or the runtime cannot invoke it, use the linked official documentation.
 
 ## Supported agent environments
 
