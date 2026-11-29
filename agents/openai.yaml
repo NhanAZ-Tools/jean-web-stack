@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jean Web Stack"
+  short_description: "Choose the stack and load relevant official guidance."
+  default_prompt: "Apply Jean's web stack to this project. Inspect its existing architecture first."
+policy:
+  allow_implicit_invocation: true
