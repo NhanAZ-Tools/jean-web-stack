@@ -39,8 +39,9 @@ SCENARIOS = (
     "Deploy a static website through Cloudflare",
     "Add a dynamic feature to an otherwise static website",
     "Maintain an existing static website",
+    "Migrate an existing project on request",
 )
-STATIC_SCENARIO_EXPECTATIONS = {
+SCENARIO_ROUTE_EXPECTATIONS = {
     "Create a static landing page": (
         "static output",
         "no runtime backend or backend-specific skill",
@@ -71,6 +72,13 @@ STATIC_SCENARIO_EXPECTATIONS = {
     "Maintain an existing static website": (
         "Preserve its existing",
         "no backend or runtime infrastructure",
+    ),
+    "Migrate an existing project on request": (
+        "source and target constraints",
+        "official migration guidance for both",
+        "verified stages",
+        "preserve required behavior and data",
+        "rollback or cutover steps",
     ),
 }
 
@@ -313,15 +321,15 @@ def check_scenarios() -> None:
         if len(cells) >= 2:
             rows[cells[0]] = cells[1]
 
-    for scenario, expected_phrases in STATIC_SCENARIO_EXPECTATIONS.items():
+    for scenario, expected_phrases in SCENARIO_ROUTE_EXPECTATIONS.items():
         route = rows.get(scenario)
         if route is None:
-            fail(f"The static routing table is missing its scenario row: {scenario}.")
+            fail(f"The routing table is missing its scenario row: {scenario}.")
             continue
         for phrase in expected_phrases:
             if phrase.casefold() not in route.casefold():
                 fail(
-                    f"The route for {scenario} must include the static-first rule: "
+                    f"The route for {scenario} must include the expected policy: "
                     f"{phrase}."
                 )
 

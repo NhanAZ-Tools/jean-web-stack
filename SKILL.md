@@ -1,6 +1,6 @@
 ---
 name: jean-web-stack
-description: "Choose Jean's static-first web stack, add runtime services only when functionality requires them, and route web tasks to relevant official skills. Use when creating, deploying, or maintaining a web project or choosing its frontend, hosting, or backend architecture."
+description: "Choose Jean's static-first web stack, support requested web architecture migrations, add runtime services only when functionality requires them, and route tasks to relevant official skills. Use when creating, deploying, maintaining, or migrating a web project."
 ---
 
 # Jean's Web Development Stack
@@ -48,6 +48,19 @@ When authentication is required with Convex, Convex recommends Convex Auth for n
 projects and notes integration gaps with Better Auth. Keep Better Auth as Jean's
 preference, explain the tradeoff, and verify feature needs before implementation.
 
+## Migrate on request
+
+- Follow the requested deliverable. Plan when asked to plan and implement when asked to
+  migrate. Do not stop at a plan when implementation was requested.
+- Inspect the source architecture, required behavior, data, routes, authentication, and
+  deployment constraints. Define the target and scope from the request.
+- Use current official migration guidance or relevant skills for the source and target.
+  If no migration skill exists, use their official documentation. Load no unrelated
+  skills.
+- Migrate in small, verifiable stages. Preserve required behavior, data, URLs, and
+  unrelated architecture. Validate each changed boundary and report compatibility
+  gaps, rollback options, and any cutover that remains.
+
 ## Route to relevant official guidance
 
 Read [the official skills and documentation map](references/official-integrations.md)
@@ -55,7 +68,8 @@ only for technologies involved in the task. For a purely static site, do not loa
 backend, database, authentication, email, or Turnstile skills. Load shadcn/ui guidance
 when changing components and Cloudflare guidance when configuring its hosting, DNS, or
 protection. Load backend-specific skills only when the requested feature needs that
-technology. Check installed skills first, use linked official docs when a skill or
+technology. For migrations, use official guidance for both ends and a migration-specific
+skill when one exists. Check installed skills first, use official docs when a skill or
 runtime capability is unavailable, and do not install skills without authorization.
 
 ## UI conventions

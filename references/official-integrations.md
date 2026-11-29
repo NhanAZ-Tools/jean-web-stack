@@ -84,3 +84,4 @@ dependencies, runtime infrastructure, or unrelated skills.
 | Deploy a static website through Cloudflare | Use Cloudflare Pages for a compatible Next.js static export or Workers Static Assets when deployment needs fit. Load Cloudflare guidance for this deployment and add no Worker runtime unless required. |
 | Add a dynamic feature to an otherwise static website | Keep static pages and use a hybrid architecture. Add only the runtime capability and official skill needed by that feature. |
 | Maintain an existing static website | Preserve its existing framework, build, and deployment architecture. Add no backend or runtime infrastructure without a requirement. |
+| Migrate an existing project on request | Inspect source and target constraints, use official migration guidance for both, migrate in verified stages, preserve required behavior and data, and report rollback or cutover steps. |
